@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX DRIFT 3D — Ultimate Drift Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- =========================================================
+       GARAŻ 3D — EKONOMIA, WARSZTAT, SWAPY, OKLEINY, 11 AUT, 4 MAPY
+       ========================================================= -->
+  <div id="garage-ui">
+    <!-- Górna belka nawigacyjna -->
+    <header class="ac-topbar">
+      <div class="ac-logo">
+        <span class="ac-logo-tag">APEX DRIFT // ULTIMATE 8.0</span>
+        <strong class="ac-logo-main">PRO DRIFT SIMULATOR</strong>
+      </div>
+
+      <nav class="ac-tabs" id="garage-tabs">
+        <button class="ac-tab-btn active" data-tab="cars">WYBÓR AUTA</button>
+        <button class="ac-tab-btn" data-tab="workshop">WARSZTAT</button>
+        <button class="ac-tab-btn" data-tab="maps">WYBÓR MAPY</button>
+      </nav>
+
+      <div class="ac-topbar-right">
+        <div class="cash-box">
+          <span class="cash-label">DRIFT CASH</span>
+          <strong id="hud-cash-val">$5,000</strong>
+        </div>
+        <button id="btn-add-test-cash" class="btn-test-cash" title="Dodaj gotówkę do testowania">+$10K TEST</button>
+        <button id="btn-start-drive" class="ac-top-launch">
+          <span id="btn-start-label">JEDŹ NA TOR</span>
+          <span>&gt;&gt;</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Lewy blok specyfikacji wybranego auta -->
+    <section class="ac-car-badge">
+      <div class="ac-top-meta">
+        <span id="car-brand" class="ac-series">BMW</span>
+        <span id="car-counter" class="ac-counter">01 / 11</span>
+      </div>
+      <div class="ac-title-row">
+        <h1 id="car-name" class="ac-model-name">E36 Coupe</h1>
+        <span id="car-drivetrain" class="ac-drive-pill">RWD</span>
+      </div>
+      <p id="car-desc" class="ac-desc"></p>
+
+      <div class="ac-spec-grid">
+        <div class="ac-spec-cell">
+          <span>MOC</span>
+          <strong id="stat-power-val">240 KM</strong>
+        </div>
+        <div class="ac-spec-cell">
+          <span>MASA</span>
+          <strong id="stat-weight-val">1310 KG</strong>
+        </div>
+        <div class="ac-spec-cell">
+          <span>SKRĘT</span>
+          <strong id="stat-angle-val">56°</strong>
+        </div>
+        <div class="ac-spec-cell">
+          <span>CAMBER</span>
+          <strong id="stat-camber-val">0°</strong>
+        </div>
+      </div>
+
+      <div class="ac-active-engine-pill">
+        SILNIK: <strong id="badge-engine-name">SERIA R6 (7500 RPM) • AT</strong>
+      </div>
+      <div class="ac-active-map-pill">
+        TRASA: <strong id="badge-map-name">PLAC TRENINGOWY</strong>
+      </div>
+      <div class="ac-active-env-pill">
+        ATMOSFERA: <strong id="badge-env-name">DZIEŃ • SŁONECZNIE</strong>
+      </div>
+      <button id="btn-garage-repair" class="btn-repair-garage hidden">NAPRAW AUTO ($250)</button>
+      <div class="ac-cam-note">LPM: OBRÓT  |  SCROLL: ZOOM  |  STRZAŁKI: AUTA  |  [M]: RADIO</div>
+    </section>
+
+    <!-- ZAKŁADKA 1: WYBÓR AUTA (11 MODELI) -->
+    <div id="tab-cars" class="tab-view active">
+      <footer class="ac-bottom-dock">
+        <div id="car-strip" class="car-strip"></div>
+      </footer>
+    </div>
+
+    <!-- ZAKŁADKA 2: WARSZTAT TUNINGOWY -->
+    <div id="tab-workshop" class="tab-view hidden">
+      <aside class="ac-workshop-panel">
+        <div class="ac-panel-header">WARSZTAT // BODYSHOP &amp; DYNO</div>
+
+        <!-- 1. ENGINE SWAP (5 silników) -->
+        <div class="ac-block">
+          <div class="ac-block-label"><span>ENGINE SWAP (5 SILNIKÓW)</span></div>
+          <div id="engine-swap-selector" class="swap-list"></div>
+          <p id="engine-swap-desc" class="swap-desc"></p>
+        </div>
+
+        <!-- 2. Skrzynia biegów AT / MT -->
+        <div class="ac-block">
+          <div class="ac-block-label"><span>SKRZYNIA BIEGÓW</span></div>
+          <div class="ac-btn-row ac-btn-2" id="transmission-selector">
+            <button class="flat-toggle active" data-val="AT">AUTOMAT (AT)</button>
+            <button class="flat-toggle" data-val="MT">MANUAL (MT + SPRZĘGŁO)</button>
+          </div>
+        </div>
+
+        <!-- 3. Edytor Oklein (Livery Editor) -->
+        <div class="ac-block">
+          <div class="ac-block-label"><span>EDYTOR OKLEIN (LIVERY)</span></div>
+          <div class="ac-btn-row ac-btn-2" id="livery-toggles">
+            <button class="flat-toggle" data-prop="centerStripes">PASY ŚRODKOWE</button>
+            <button class="flat-toggle" data-prop="sideStripes">PASY BOCZNE</button>
+            <button class="flat-toggle" data-prop="sponsors">SPONSORZY</button>
+            <button class="flat-toggle" data-prop="sunstrip">SUNSTRIP SZYBY</button>
+          </div>
+
+          <div class="ac-block-label"><span>NUMER STARTOWY NA DRZWIACH</span></div>
+          <div class="ac-btn-row ac-btn-3" id="livery-number-selector"></div>
+
+          <div class="ac-block-label"><span>KOLOR GŁÓWNY OKLEINY</span></div>
+          <div id="livery-primary-swatches" class="ac-swatch-grid ac-swatch-8"></div>
+
+          <div class="ac-block-label"><span>KOLOR AKCENTU OKLEINY</span></div>
+          <div id="livery-accent-swatches" class="ac-swatch-grid ac-swatch-8"></div>
+        </div>
+
+        <!-- 4. Wzór alufelg (5 ażurowych modeli 3D) -->
+        <div class="ac-block">
+          <div class="ac-block-label"><span>WZÓR ALUFELG (AŻUROWE 3D)</span></div>
+          <div class="ac-btn-row ac-btn-rims" id="rim-style-selector"></div>
+        </div>
+
+        <!-- 5. Bodykit i Aerodynamika -->
+        <div class="ac-block">
+          <div class="ac-block-label"><span>SPOJLER TYLNY</span></div>
+          <div class="ac-btn-row ac-btn-2" id="spoiler-selector">
+            <button class="flat-toggle active" data-val="stock">SERIA</button>
+            <button class="flat-toggle" data-val="none">BRAK</button>
+            <button class="flat-toggle" data-val="ducktail">DUCKTAIL</button>
+            <button class="flat-toggle" data-val="gt_wing">GT WING</button>
+          </div>
+
+          <div class="ac-block-label"><span>MASKA SILNIKA</span></div>
+          <div class="ac-btn-row ac-btn-3" id="hood-selector">
+            <button class="flat-toggle active" data-val="stock">SERIA</button>
+            <button class="flat-toggle" data-val="vented">WLOTY</button>
+            <button class="flat-toggle" data-val="carbon">KARBON</button>
+          </div>
+
+          <div class="ac-block-label"><span>UKŁAD WYDECHOWY</span></div>
+          <div class="ac-btn-row ac-btn-3" id="exhaust-selector">
+            <button class="flat-toggle active" data-val="stock">SERIA</button>
+            <button class="flat-toggle" data-val="dual">PODWÓJNY</button>
+            <button class="flat-toggle" data-val="jdm_titanium">TYTAN JDM</button>
+          </div>
+        </div>
+
+        <!-- 6. Stance Tuning -->
+        <div class="ac-block">
+          <div class="ac-slider-row">
+            <div class="ac-slider-label">
+              <span>OBNIŻENIE ZAWIESZENIA (GLEBA)</span>
+              <strong id="val-slider-ride">0 mm</strong>
+            </div>
+            <input id="slider-ride" class="ac-slider" type="range" min="-65" max="0" step="5" value="0" />
+          </div>
+
+          <div class="ac-slider-row">
+            <div class="ac-slider-label">
+              <span>POCHYLENIE KÓŁ (CAMBER / NEGATYW)</span>
+              <strong id="val-slider-camber">0°</strong>
+            </div>
+            <input id="slider-camber" class="ac-slider" type="range" min="-12" max="0" step="1" value="0" />
+          </div>
+
+          <div class="ac-slider-row">
+            <div class="ac-slider-label">
+              <span>ROZMIAR FELG</span>
+              <strong id="val-slider-wheelsize">18"</strong>
+            </div>
+            <input id="slider-wheelsize" class="ac-slider" type="range" min="17" max="21" step="1" value="18" />
+          </div>
+        </div>
+
+        <!-- 7. Lakier, Felgi, Zaciski, Dym i Neony -->
+        <div class="ac-block">
+          <div class="ac-block-label">
+            <span>LAKIER NADWOZIA</span>
+            <strong id="paint-name-label">Electric Violet</strong>
+          </div>
+          <div id="paint-swatches" class="ac-swatch-grid"></div>
+          <div class="ac-btn-row ac-btn-2" id="finish-selector">
+            <button class="flat-toggle active" data-finish="metallic">POŁYSK / METALIK</button>
+            <button class="flat-toggle" data-finish="matte">MAT SATYNOWY</button>
+          </div>
+
+          <div class="ac-block-label">
+            <span>KOLOR FELG</span>
+            <strong id="rim-name-label">Srebrne</strong>
+          </div>
+          <div id="rim-swatches" class="ac-swatch-grid"></div>
+
+          <div class="ac-block-label">
+            <span>ZACISKI HAMULCOWE</span>
+            <strong id="caliper-name-label">Brembo Red</strong>
+          </div>
+          <div id="caliper-swatches" class="ac-swatch-grid"></div>
+
+          <div class="ac-block-label">
+            <span>KOLOR DYMU Z OPON</span>
+            <strong id="smoke-name-label">Biały (Seria)</strong>
+          </div>
+          <div id="smoke-swatches" class="ac-swatch-grid"></div>
+
+          <div class="ac-block-label">
+            <span>NEONY PODWOZIA (NOC / ZACHÓD)</span>
+            <strong id="underglow-name-label">Cyjan Ice</strong>
+          </div>
+          <div id="underglow-swatches" class="ac-swatch-grid ac-swatch-8"></div>
+        </div>
+
+        <!-- 8. Hamownia i Mechanika -->
+        <div class="ac-block">
+          <div class="ac-block-label"><span>DOŁADOWANIE / TURBO</span></div>
+          <div class="ac-btn-row ac-btn-3" id="turbo-selector">
+            <button class="flat-toggle active" data-val="na">NA</button>
+            <button class="flat-toggle" data-val="single">SINGLE</button>
+            <button class="flat-toggle" data-val="twin">TWIN</button>
+          </div>
+
+          <div class="ac-slider-row">
+            <div class="ac-slider-label">
+              <span>MOC SILNIKA (ECU / BOOST)</span>
+              <strong id="val-slider-power">240 KM</strong>
+            </div>
+            <input id="slider-power" class="ac-slider" type="range" min="240" max="480" step="5" value="240" />
+          </div>
+
+          <div class="ac-slider-row">
+            <div class="ac-slider-label">
+              <span>MAKS. KĄT SKRĘTU</span>
+              <strong id="val-slider-angle">56°</strong>
+            </div>
+            <input id="slider-angle" class="ac-slider" type="range" min="46" max="70" step="1" value="56" />
+          </div>
+
+          <div class="ac-slider-row">
+            <div class="ac-slider-label">
+              <span>SZPERA DYFERENCJAŁU (LSD)</span>
+              <strong id="val-slider-lsd">80%</strong>
+            </div>
+            <input id="slider-lsd" class="ac-slider" type="range" min="40" max="100" step="5" value="80" />
+          </div>
+
+          <button id="btn-dyno-rev" class="ac-dyno-btn">
+            <span>TEST NA HAMOWNI (REV ENGINE)</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ZAKŁADKA 3: WYBÓR MAPY, PORY DNIA, POGODY, AI I WYZWAŃ -->
+    <div id="tab-maps" class="tab-view hidden">
+      <section class="ac-maps-panel">
+        <div class="ac-panel-header">WYBÓR TRASY // 4 LOKACJE</div>
+
+        <div class="ac-block">
+          <div class="ac-block-label"><span>PORA DNIA</span></div>
+          <div class="ac-btn-row ac-btn-3" id="time-selector">
+            <button class="flat-toggle active" data-val="day">DZIEŃ</button>
+            <button class="flat-toggle" data-val="sunset">ZACHÓD</button>
+            <button class="flat-toggle" data-val="night">NOC</button>
+          </div>
+
+          <div class="ac-block-label"><span>POGODA / NAWIERZCHNIA</span></div>
+          <div class="ac-btn-row ac-btn-2" id="weather-selector">
+            <button class="flat-toggle active" data-val="sunny">SŁONECZNIE (SUCHO)</button>
+            <button class="flat-toggle" data-val="rain">DESZCZ (MOKRO)</button>
+          </div>
+        </div>
+
+        <div class="ac-block">
+          <div class="ac-block-label"><span>TRYB RYWALIZACJI I RUCH</span></div>
+          <div class="ac-btn-row ac-btn-2">
+            <button id="btn-toggle-ai-garage" class="flat-toggle">BOT AI (TANDEM): OFF</button>
+            <button id="btn-toggle-traffic-garage" class="flat-toggle active">RUCH MIAMI: ON</button>
+          </div>
+        </div>
+
+        <div class="ac-maps-grid" id="map-selector">
+          <button class="map-card-pro active" data-map="drift_park" data-title="PLAC TRENINGOWY">
+            <span class="map-tag">550 x 550 m • TOR</span>
+            <h3>PLAC TRENINGOWY</h3>
+            <p>Otwarty Drift Park Pro z długą sekcją szybkich sweeperów, tarkami, rondem i strefą Gymkhana.</p>
+          </button>
+
+          <button class="map-card-pro" data-map="miami" data-title="MIAMI OCEAN DRIVE">
+            <span class="map-tag">650 x 650 m • MIASTO</span>
+            <h3>MIAMI OCEAN DRIVE</h3>
+            <p>Szerokie słoneczne aleje, 3 ronda z palmami, budynki Art Deco, ocean oraz ruch uliczny.</p>
+          </button>
+
+          <button class="map-card-pro" data-map="touge" data-title="GÓRSKA PRZEŁĘCZ TOUGE">
+            <span class="map-tag">600 x 600 m • GÓRY</span>
+            <h3>GÓRSKA PRZEŁĘCZ TOUGE</h3>
+            <p>Kręta japońska trasa w stylu Hakone: ciasne nawroty, skalne zbocza, sosny i bariery nad doliną.</p>
+          </button>
+
+          <button class="map-card-pro" data-map="docks" data-title="PORT KONTENEROWY">
+            <span class="map-tag">600 x 600 m • DOKI</span>
+            <h3>PORT KONTENEROWY</h3>
+            <p>Labirynt kolorowych kontenerów, otwarte hale magazynowe do przelotu bokiem i potężne suwnice.</p>
+          </button>
+        </div>
+
+        <div class="ac-block">
+          <div class="ac-block-label"><span>WYZWANIA NA TEJ MAPIE (DRIFT TRIALS)</span></div>
+          <div id="trial-selector-list" class="trial-list"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Powiadomienia ekonomii i warsztatu -->
+    <div id="garage-toast" class="garage-toast hidden"></div>
+  </div>
+
+  <!-- =========================================================
+       HUD WYŚCIGOWY
+       ========================================================= -->
+  <div id="race-hud" class="hidden">
+    <!-- Lewa góra: akcje i legenda sterowania -->
+    <div class="hud-top-left">
+      <div class="hud-actions">
+        <button id="btn-open-pause" class="hud-btn">PAUZA [ESC]</button>
+        <button id="btn-back-garage" class="hud-btn">GARAŻ</button>
+        <button id="btn-toggle-cam" class="hud-btn">KAMERA: <span id="hud-cam-mode">TPP</span> [V]</button>
+        <button id="btn-toggle-trans" class="hud-btn">SKRZYNIA: <span id="hud-trans-mode">AT</span> [T]</button>
+        <button id="btn-toggle-ghost" class="hud-btn">GHOST: <span id="hud-ghost-status">OFF</span> [G]</button>
+        <button id="btn-photo-mode" class="hud-btn">PHOTO [P]</button>
+        <button id="btn-toggle-audio" class="hud-btn">SFX: ON [N]</button>
+      </div>
+      <div class="controls-legend">
+        <span><kbd>W</kbd>/<kbd>S</kbd> GAZ/HAM</span>
+        <span><kbd>A</kbd>/<kbd>D</kbd> SKRĘT</span>
+        <span><kbd>SPACJA</kbd> RĘCZNY</span>
+        <span><kbd>C</kbd>/<kbd>ALT</kbd> SPRZĘGŁO</span>
+        <span><kbd>E</kbd>/<kbd>Q</kbd> BIEGI</span>
+        <span><kbd>V</kbd> KAMERA</span>
+        <span><kbd>M</kbd> RADIO</span>
+        <span><kbd>P</kbd> PHOTO</span>
+      </div>
+    </div>
+
+    <!-- Środek góra: wynik, rekord, combo i kąt driftu -->
+    <div class="hud-top-center">
+      <div class="score-bar-wrap">
+        <div class="total-score-box">
+          <span class="score-caption">WYNIK SESJI</span>
+          <span id="hud-total-score">0</span>
+        </div>
+        <div class="best-score-box">
+          <span class="score-caption">REKORD</span>
+          <span id="hud-best-score">0</span>
+        </div>
+      </div>
+
+      <div id="hud-live-drift" class="live-drift-box">
+        <div class="live-drift-row">
+          <span id="hud-drift-points">+0</span>
+          <span id="hud-drift-mult" class="mult-badge">x1</span>
+        </div>
+        <div class="drift-angle-bar">
+          <div class="angle-safe-zone"></div>
+          <div id="hud-angle-needle" class="angle-needle"></div>
+        </div>
+        <div class="drift-angle-readout">
+          KĄT DRIFTU: <strong id="hud-angle-val">0°</strong>
+        </div>
+      </div>
+      <div id="hud-drift-alert" class="drift-alert hidden">WALL TAP! +1000</div>
+    </div>
+
+    <!-- Prawa góra: aktywne Wyzwanie i pasek Tandem AI -->
+    <div class="hud-top-right">
+      <div id="hud-trial-box" class="trial-hud-box hidden">
+        <div class="trial-hud-head">
+          <span id="hud-trial-title">SCORE ATTACK</span>
+          <strong id="hud-trial-timer">1:30</strong>
+        </div>
+        <div class="trial-hud-row">
+          <span id="hud-trial-prog">0 / 40 000 pkt</span>
+          <strong id="hud-trial-medal">BRAK MEDALU</strong>
+        </div>
+        <div class="tire-temp-track">
+          <div id="hud-trial-fill" class="trial-hud-fill"></div>
+        </div>
+      </div>
+
+      <div id="hud-tandem-box" class="tandem-hud-box hidden">
+        <div class="trial-hud-head">
+          <span id="hud-tandem-tag">GON BOTA AI</span>
+          <strong id="hud-tandem-dist">25 m</strong>
+        </div>
+        <div class="tire-temp-track">
+          <div id="hud-tandem-fill" class="tandem-hud-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prawy dół: stan auta, temperatura opon, analogowy obrotomierz i 4 pedały -->
+    <div class="hud-bottom-right">
+      <div class="hud-cluster-col">
+        <div class="health-box">
+          <div class="tire-temp-head">
+            <span>STAN AUTA</span>
+            <strong id="hud-health-val">100%</strong>
+          </div>
+          <div class="tire-temp-track">
+            <div id="hud-health-fill" class="health-fill"></div>
+          </div>
+        </div>
+
+        <div class="tire-temp-box">
+          <div class="tire-temp-head">
+            <span>TEMP. OPON</span>
+            <strong id="hud-tire-temp-val">25°C</strong>
+            <span id="hud-tire-hot-badge" class="tire-hot-badge">+20% PKT</span>
+          </div>
+          <div class="tire-temp-track">
+            <div id="hud-tire-temp-fill" class="tire-temp-fill"></div>
+          </div>
+        </div>
+
+        <div class="tach-wrapper">
+          <canvas id="analog-tachometer" width="220" height="220"></canvas>
+          <div class="pedal-strip">
+            <div class="pedal-col">
+              <div class="pedal-track"><div id="hud-clutch-bar" class="pedal-fill clutch"></div></div>
+              <span>CLT</span>
+            </div>
+            <div class="pedal-col">
+              <div class="pedal-track"><div id="hud-throttle-bar" class="pedal-fill throttle"></div></div>
+              <span>THR</span>
+            </div>
+            <div class="pedal-col">
+              <div class="pedal-track"><div id="hud-brake-bar" class="pedal-fill brake"></div></div>
+              <span>BRK</span>
+            </div>
+            <div class="pedal-col">
+              <div class="pedal-track"><div id="hud-handbrake-bar" class="pedal-fill handbrake"></div></div>
+              <span>HBK</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PHOTO MODE / KAMERA DRONOWA (KLAWISZ P)
+       ========================================================= -->
+  <div id="photo-mode-hud" class="hidden">
+    <div class="photo-banner">
+      <span class="photo-tag">PHOTO MODE // CZAS ZATRZYMANY</span>
+      <span class="photo-keys">
+        <kbd>WASD</kbd> LOT &nbsp;|&nbsp; <kbd>Q</kbd>/<kbd>E</kbd> DÓŁ/GÓRA &nbsp;|&nbsp; <kbd>LPM + MYSZ</kbd> OBRÓT &nbsp;|&nbsp; <kbd>SHIFT</kbd> SZYBCIEJ &nbsp;|&nbsp; <kbd>P</kbd> POWRÓT
+      </span>
+      <button id="btn-exit-photo" class="hud-btn">ZAMKNIJ [P]</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MENU PAUZY NA TORZE (ESC) + NAPRAWA AUTA ($250)
+       ========================================================= -->
+  <div id="pause-menu" class="pause-overlay hidden">
+    <div class="pause-card">
+      <div class="pause-header">PAUZA // SERWIS TOROWY</div>
+      <div class="pause-stats">
+        <div><span>STAN POJAZDU</span><strong id="pause-health-label">100%</strong></div>
+        <div><span>DRIFT CASH</span><strong id="pause-cash-label">$5,000</strong></div>
+      </div>
+      <p id="pause-msg" class="pause-msg"></p>
+      <div class="pause-actions">
+        <button id="btn-pause-resume" class="pause-btn primary">WZNÓW JAZDĘ [ESC]</button>
+        <button id="btn-pause-repair" class="pause-btn repair">NAPRAW AUTO ($250)</button>
+        <button id="btn-pause-reset" class="pause-btn">RESET POZYCJI [R]</button>
+        <button id="btn-pause-garage" class="pause-btn danger">POWRÓT DO GARAŻU (WYPŁAĆ $)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       EKRAN PODSUMOWANIA WYZWANIA (DRIFT TRIAL)
+       ========================================================= -->
+  <div id="trial-result-overlay" class="pause-overlay hidden">
+    <div class="pause-card">
+      <div class="pause-header">KONIEC WYZWANIA</div>
+      <div id="trial-res-title" class="trial-res-title">SCORE ATTACK</div>
+      <div id="trial-res-medal" class="trial-res-medal">MEDAL ZŁOTY!</div>
+      <div class="pause-stats">
+        <div><span>TWÓJ WYNIK</span><strong id="trial-res-score">42 000 pkt</strong></div>
+        <div><span>NAGRODA</span><strong id="trial-res-reward" style="color:#00cc44">+$6,000</strong></div>
+      </div>
+      <div class="pause-actions">
+        <button id="btn-trial-retry" class="pause-btn primary">POWTÓRZ WYZWANIE</button>
+        <button id="btn-trial-garage" class="pause-btn">POWRÓT DO GARAŻU</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       WBUDOWANE RADIO WEB AUDIO (KLAWISZ M)
+       ========================================================= -->
+  <div id="radio-widget" class="radio-widget">
+    <div class="radio-eq">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="radio-info">
+      <strong id="radio-station-name">RADIO OFF</strong>
+      <span id="radio-station-genre">WCISNIJ [M] ABY WLACZYC</span>
+    </div>
+    <button id="btn-radio-next" class="radio-btn">[M]</button>
+  </div>
+
+  <!-- Three.js (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Kompletne moduły gry (zachowana właściwa kolejność zależności) -->
+  <script src="js/cars.js"></script>
+  <script src="js/livery.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/maps.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/progression.js"></script>
+  <script src="js/engines.js"></script>
+  <script src="js/atmosphere.js"></script>
+  <script src="js/radio.js"></script>
+  <script src="js/gameplay.js"></script>
+  <script src="js/garage.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

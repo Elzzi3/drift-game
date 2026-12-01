@@ -1,0 +1,1627 @@
+/* =========================================================
+   APEX DRIFT 3D — STYLE.CSS (ULTIMATE EDITION 8.0)
+   ========================================================= */
+:root {
+  --bg-deep: #07080b;
+  --panel: rgba(10, 12, 16, 0.90);
+  --panel-solid: #0c0e13;
+  --panel-hover: rgba(26, 30, 40, 0.96);
+
+  --border: rgba(255, 255, 255, 0.16);
+  --border-strong: rgba(255, 255, 255, 0.44);
+
+  --text: #ffffff;
+  --text-soft: #c7ced8;
+  --muted: #8a94a4;
+
+  --orange: #ff5500;
+  --red: #e60000;
+  --yellow: #ffcc00;
+  --green: #00cc44;
+  --blue: #0066ff;
+  --cyan: #00e5ff;
+
+  --radius: 2px;
+  --font-display: 'Rajdhani', 'Segoe UI', sans-serif;
+  --font-tech: 'Roboto Condensed', 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-deep);
+  color: var(--text);
+  font-family: var(--font-tech);
+  -webkit-font-smoothing: antialiased;
+}
+
+#canvas-container {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+#canvas-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   GARAŻ 3D — GÓRNA BELKA, ZAKŁADKI I DRIFT CASH
+   ========================================================= */
+#garage-ui {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.ac-topbar {
+  position: absolute;
+  top: 16px;
+  left: 22px;
+  right: 22px;
+  height: 52px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-bottom: 2px solid var(--orange);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  pointer-events: auto;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+}
+
+.ac-logo {
+  display: flex;
+  flex-direction: column;
+}
+
+.ac-logo-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--orange);
+}
+
+.ac-logo-main {
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: 2px;
+  line-height: 1.05;
+}
+
+.ac-tabs {
+  display: flex;
+  gap: 6px;
+  height: 100%;
+  align-items: center;
+}
+
+.ac-tab-btn {
+  height: 36px;
+  padding: 0 22px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-soft);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  cursor: pointer;
+}
+
+.ac-tab-btn:hover {
+  color: #ffffff;
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.ac-tab-btn.active {
+  background: var(--orange);
+  border-color: var(--yellow);
+  color: #07080b;
+}
+
+.ac-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cash-box {
+  background: rgba(0, 204, 68, 0.14);
+  border: 1px solid var(--green);
+  border-radius: var(--radius);
+  padding: 2px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.05;
+}
+
+.cash-label {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--green);
+}
+
+#hud-cash-val {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.btn-test-cash {
+  height: 36px;
+  padding: 0 9px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--yellow);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.btn-test-cash:hover {
+  background: var(--yellow);
+  color: #07080b;
+  border-color: #ffffff;
+}
+
+.ac-top-launch {
+  height: 36px;
+  padding: 0 20px;
+  background: var(--red);
+  border: 1px solid #ff5555;
+  border-radius: var(--radius);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.ac-top-launch:hover {
+  background: var(--yellow);
+  border-color: #ffffff;
+  color: #07080b;
+}
+
+.ac-top-launch.btn-buy-mode {
+  background: var(--green);
+  border-color: #66ff99;
+  color: #07080b;
+}
+
+.ac-top-launch.btn-buy-mode:hover {
+  background: var(--yellow);
+}
+
+/* =========================================================
+   LEWY BLOK INFO O SAMOCHODZIE
+   ========================================================= */
+.ac-car-badge {
+  position: absolute;
+  top: 82px;
+  left: 22px;
+  width: 336px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--orange);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  pointer-events: auto;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.62);
+}
+
+.ac-top-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ac-series {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.ac-counter {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--yellow);
+}
+
+.ac-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ac-model-name {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.02;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.ac-drive-pill {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 2px 7px;
+  background: var(--orange);
+  color: #07080b;
+  border-radius: var(--radius);
+  flex-shrink: 0;
+}
+
+.ac-desc {
+  font-size: 12px;
+  line-height: 1.38;
+  color: var(--text-soft);
+  margin-bottom: 12px;
+}
+
+.ac-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.ac-spec-cell {
+  background: var(--panel-solid);
+  padding: 7px 4px;
+  text-align: center;
+}
+
+.ac-spec-cell span {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.ac-spec-cell strong {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--yellow);
+}
+
+.ac-active-engine-pill {
+  background: rgba(255, 85, 0, 0.16);
+  border: 1px solid rgba(255, 85, 0, 0.55);
+  border-radius: var(--radius);
+  padding: 5px 10px;
+  font-size: 11px;
+  letter-spacing: 1.1px;
+  color: var(--text-soft);
+  margin-bottom: 6px;
+}
+
+.ac-active-engine-pill strong {
+  color: var(--yellow);
+}
+
+.ac-active-map-pill {
+  background: rgba(0, 102, 255, 0.18);
+  border: 1px solid rgba(0, 102, 255, 0.55);
+  border-radius: var(--radius);
+  padding: 5px 10px;
+  font-size: 11px;
+  letter-spacing: 1.1px;
+  color: var(--text-soft);
+  margin-bottom: 6px;
+}
+
+.ac-active-map-pill strong {
+  color: #ffffff;
+}
+
+.ac-active-env-pill {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 5px 10px;
+  font-size: 11px;
+  letter-spacing: 1.1px;
+  color: var(--text-soft);
+  margin-bottom: 8px;
+}
+
+.ac-active-env-pill strong {
+  color: #ffffff;
+}
+
+.btn-repair-garage {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 9px 10px;
+  background: var(--red);
+  border: 1px solid #ff6666;
+  border-radius: var(--radius);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  cursor: pointer;
+}
+
+.btn-repair-garage:hover {
+  background: var(--yellow);
+  color: #07080b;
+  border-color: #ffffff;
+}
+
+.ac-cam-note {
+  font-size: 9.5px;
+  letter-spacing: 0.9px;
+  color: var(--muted);
+}
+
+/* =========================================================
+   ZAKŁADKA 1: DOLNY PASEK 11 AUT
+   ========================================================= */
+.ac-bottom-dock {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 16px;
+  pointer-events: auto;
+}
+
+.car-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 5px;
+}
+
+.car-strip::-webkit-scrollbar {
+  height: 4px;
+}
+
+.car-strip::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.car-strip::-webkit-scrollbar-thumb {
+  background: var(--orange);
+}
+
+.car-tile {
+  flex: 1 0 124px;
+  min-width: 120px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-top: 3px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  text-align: left;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.car-tile:hover {
+  background: var(--panel-hover);
+  border-color: var(--border-strong);
+}
+
+.car-tile.active {
+  background: var(--panel-solid);
+  border-color: var(--orange);
+  border-top-color: var(--yellow);
+}
+
+.car-tile.locked {
+  opacity: 0.78;
+  border-top-color: rgba(255, 204, 0, 0.45);
+}
+
+.car-tile.locked .tile-price {
+  color: var(--yellow);
+  font-weight: 700;
+}
+
+.car-tile-brand {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: var(--muted);
+}
+
+.car-tile.active .car-tile-brand {
+  color: var(--orange);
+}
+
+.car-tile-name {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.car-tile-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--text-soft);
+  margin-top: 2px;
+}
+
+.car-tile-meta strong {
+  color: var(--yellow);
+  font-family: var(--font-display);
+  font-size: 12px;
+}
+
+/* =========================================================
+   ZAKŁADKA 2: PANEL WARSZTATU (SWAPY, OKLEINY, BODYKIT, STANCE)
+   ========================================================= */
+.ac-workshop-panel {
+  position: absolute;
+  top: 82px;
+  right: 22px;
+  bottom: 18px;
+  width: 356px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--orange);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  overflow-y: auto;
+  pointer-events: auto;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+}
+
+.ac-workshop-panel::-webkit-scrollbar,
+.ac-maps-panel::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ac-workshop-panel::-webkit-scrollbar-thumb,
+.ac-maps-panel::-webkit-scrollbar-thumb {
+  background: var(--orange);
+}
+
+.ac-panel-header {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ac-block {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.ac-block:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ac-block-label,
+.ac-slider-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--text-soft);
+}
+
+.ac-block-label strong,
+.ac-slider-label strong {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--yellow);
+}
+
+/* Karty Engine Swap */
+.swap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.swap-card {
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-left: 3px solid rgba(255, 255, 255, 0.20);
+  border-radius: var(--radius);
+  padding: 6px 8px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.swap-card:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: var(--border-strong);
+}
+
+.swap-card.active {
+  background: rgba(255, 85, 0, 0.22);
+  border-color: var(--orange);
+  border-left-color: var(--yellow);
+}
+
+.swap-card.locked-part {
+  border-style: dashed;
+  border-color: rgba(255, 204, 0, 0.45);
+}
+
+.swap-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.swap-card-top strong {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+}
+
+.swap-price {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--yellow);
+  flex-shrink: 0;
+}
+
+.swap-card.active .swap-price {
+  color: var(--green);
+}
+
+.swap-card-meta {
+  font-size: 10px;
+  letter-spacing: 0.9px;
+  color: var(--text-soft);
+  margin-top: 2px;
+}
+
+.swap-desc {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--text-soft);
+  margin-top: 2px;
+}
+
+/* Przyciski przełączające i felgi */
+.ac-btn-row {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 3px;
+}
+
+.ac-btn-2 { grid-template-columns: repeat(2, 1fr); }
+.ac-btn-3 { grid-template-columns: repeat(3, 1fr); }
+.ac-btn-4 { grid-template-columns: repeat(4, 1fr); }
+
+.ac-btn-rims {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+}
+
+.flat-toggle {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-soft);
+  font-family: var(--font-tech);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  padding: 6px 4px;
+  cursor: pointer;
+}
+
+.flat-toggle:hover {
+  color: #ffffff;
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.flat-toggle.active {
+  background: var(--orange);
+  border-color: var(--yellow);
+  color: #07080b;
+}
+
+.flat-toggle.locked-part {
+  border-style: dashed;
+  border-color: rgba(255, 204, 0, 0.48);
+  color: var(--yellow);
+}
+
+/* Suwaki */
+.ac-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ac-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.18);
+  outline: none;
+  border-radius: 1px;
+  cursor: pointer;
+}
+
+.ac-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 17px;
+  background: var(--orange);
+  border: 1px solid #ffffff;
+  border-radius: 1px;
+  cursor: pointer;
+}
+
+.ac-slider::-moz-range-thumb {
+  width: 13px;
+  height: 17px;
+  background: var(--orange);
+  border: 1px solid #ffffff;
+  border-radius: 1px;
+  cursor: pointer;
+}
+
+/* Próbki kolorów */
+.ac-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+
+.ac-swatch-8 {
+  grid-template-columns: repeat(8, 1fr);
+}
+
+.swatch-btn {
+  height: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.swatch-btn:hover {
+  border-color: #ffffff;
+}
+
+.swatch-btn.active {
+  border: 2px solid #ffffff;
+  outline: 2px solid var(--orange);
+}
+
+.swatch-btn.locked-swatch {
+  border-style: dashed;
+  border-color: var(--yellow);
+}
+
+/* Przycisk Hamowni */
+.ac-dyno-btn {
+  margin-top: 6px;
+  width: 100%;
+  padding: 11px 12px;
+  background: var(--red);
+  border: 1px solid #ff5555;
+  border-radius: var(--radius);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  cursor: pointer;
+}
+
+.ac-dyno-btn:hover {
+  background: var(--yellow);
+  border-color: #ffffff;
+  color: #07080b;
+}
+
+/* =========================================================
+   ZAKŁADKA 3: WYBÓR MAPY, ATMOSFERY I WYZWAŃ (DRIFT TRIALS)
+   ========================================================= */
+.ac-maps-panel {
+  position: absolute;
+  right: 22px;
+  top: 82px;
+  bottom: 18px;
+  width: 396px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  pointer-events: auto;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+}
+
+.ac-maps-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.map-card-pro {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-left: 4px solid rgba(255, 255, 255, 0.20);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.map-card-pro:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: var(--border-strong);
+}
+
+.map-card-pro.active {
+  background: rgba(0, 102, 255, 0.22);
+  border-color: var(--blue);
+  border-left-color: var(--yellow);
+}
+
+.map-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--yellow);
+  margin-bottom: 3px;
+}
+
+.map-card-pro h3 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 3px;
+}
+
+.map-card-pro p {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--text-soft);
+}
+
+/* Lista wyzwań i medale */
+.trial-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.trial-card {
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-left: 3px solid rgba(255, 255, 255, 0.20);
+  border-radius: var(--radius);
+  padding: 7px 9px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.trial-card:hover {
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.trial-card.active {
+  background: rgba(255, 85, 0, 0.22);
+  border-color: var(--orange);
+  border-left-color: var(--yellow);
+}
+
+.trial-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.trial-card-top strong {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  letter-spacing: 0.6px;
+}
+
+.trial-card-desc {
+  font-size: 10.5px;
+  color: var(--text-soft);
+  margin-top: 2px;
+  line-height: 1.3;
+}
+
+.medal-badge {
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.medal-badge.medal-bronze { background: rgba(205, 127, 50, 0.25); color: #f0a860; border: 1px solid #cd7f32; }
+.medal-badge.medal-silver { background: rgba(216, 222, 232, 0.22); color: #ffffff; border: 1px solid #c8d2de; }
+.medal-badge.medal-gold { background: rgba(255, 204, 0, 0.24); color: #ffcc00; border: 1px solid #ffcc00; }
+
+/* Toast powiadomień */
+.garage-toast {
+  position: absolute;
+  top: 82px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  background: var(--panel-solid);
+  border: 1px solid var(--green);
+  border-left: 4px solid var(--green);
+  color: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+  z-index: 30;
+}
+
+.garage-toast.toast-error {
+  border-color: var(--red);
+  border-left-color: var(--red);
+  color: #ffcccc;
+}
+
+/* =========================================================
+   HUD WYŚCIGOWY
+   ========================================================= */
+#race-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.hud-top-left {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  pointer-events: auto;
+}
+
+.hud-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.hud-btn {
+  padding: 7px 11px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  border-bottom: 2px solid var(--orange);
+  background: var(--panel);
+  color: #ffffff;
+  font-family: var(--font-tech);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.hud-btn:hover {
+  background: var(--orange);
+  border-color: var(--yellow);
+  color: #07080b;
+}
+
+.hud-btn.ghost-active {
+  background: #0095ff;
+  border-color: #66d9ff;
+  border-bottom-color: #ffffff;
+  color: #07080b;
+}
+
+.controls-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: rgba(10, 12, 16, 0.84);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 5px 10px;
+  font-size: 10.5px;
+  color: var(--text-soft);
+}
+
+.controls-legend kbd {
+  color: var(--yellow);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Środek u góry: wynik i combo */
+.hud-top-center {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.score-bar-wrap {
+  display: flex;
+  gap: 8px;
+}
+
+.total-score-box,
+.best-score-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--orange);
+  border-radius: var(--radius);
+  padding: 4px 20px;
+  text-align: center;
+}
+
+.best-score-box {
+  border-top-color: var(--yellow);
+}
+
+.score-caption {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text-soft);
+}
+
+#hud-total-score,
+#hud-best-score {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+#hud-best-score {
+  color: var(--yellow);
+}
+
+.live-drift-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 18px;
+  min-width: 230px;
+  text-align: center;
+  opacity: 0.25;
+  transition: opacity 0.16s ease;
+}
+
+.live-drift-box.active {
+  opacity: 1;
+  border-color: var(--orange);
+}
+
+.live-drift-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+#hud-drift-points {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--yellow);
+  font-variant-numeric: tabular-nums;
+}
+
+.mult-badge {
+  background: var(--red);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: var(--radius);
+}
+
+.drift-angle-bar {
+  position: relative;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.16);
+  margin: 5px 0 4px;
+}
+
+.angle-safe-zone {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 0;
+  bottom: 0;
+  background: rgba(255, 85, 0, 0.45);
+}
+
+.angle-needle {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  bottom: -2px;
+  width: 4px;
+  margin-left: -2px;
+  background: #ffffff;
+}
+
+.drift-angle-readout {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-soft);
+}
+
+.drift-angle-readout strong {
+  color: #ffffff;
+}
+
+.drift-alert {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--yellow);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+}
+
+/* Prawy górny HUD: Wyzwanie i Tandem AI */
+.hud-top-right {
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 266px;
+}
+
+.trial-hud-box,
+.tandem-hud-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--yellow);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+}
+
+.tandem-hud-box {
+  border-left-color: var(--cyan);
+}
+
+.trial-hud-head,
+.trial-hud-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.trial-hud-head span {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--yellow);
+}
+
+.trial-hud-head strong {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: #ffffff;
+}
+
+.trial-hud-row {
+  font-size: 11px;
+  color: var(--text-soft);
+}
+
+.trial-hud-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--yellow);
+  transition: width 0.1s linear;
+}
+
+.tandem-hud-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--cyan);
+  transition: width 0.08s linear;
+}
+
+/* Prawy dolny HUD: Stan auta, Temp. opon, Obrotomierz, 4 Pedały */
+.hud-bottom-right {
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+}
+
+.hud-cluster-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.health-box,
+.tire-temp-box {
+  width: 280px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--orange);
+  border-radius: var(--radius);
+  padding: 6px 10px;
+}
+
+.health-box {
+  border-left-color: var(--green);
+}
+
+.tire-temp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  color: var(--text-soft);
+  margin-bottom: 5px;
+}
+
+.tire-temp-head strong {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.tire-hot-badge {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.tire-hot-badge.hot-on {
+  background: var(--orange);
+  color: #07080b;
+}
+
+.tire-temp-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.health-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--green);
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.tire-temp-fill {
+  height: 100%;
+  width: 10%;
+  background: #0088ff;
+  transition: width 0.08s linear, background 0.2s ease;
+}
+
+.tach-wrapper {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+#analog-tachometer {
+  display: block;
+}
+
+.pedal-strip {
+  display: flex;
+  gap: 6px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-bottom: 2px solid var(--orange);
+  border-radius: var(--radius);
+  padding: 8px;
+}
+
+.pedal-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.pedal-track {
+  width: 9px;
+  height: 84px;
+  background: rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: flex-end;
+}
+
+.pedal-fill {
+  width: 100%;
+  height: 0%;
+}
+
+.pedal-fill.clutch { background: #00c4ff; }
+.pedal-fill.throttle { background: var(--green); }
+.pedal-fill.brake { background: var(--red); }
+.pedal-fill.handbrake { background: var(--yellow); }
+
+/* =========================================================
+   PHOTO MODE, MENU PAUZY I PODSUMOWANIE WYZWANIA
+   ========================================================= */
+#photo-mode-hud {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  z-index: 25;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.photo-banner {
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-top: 2px solid var(--yellow);
+  border-radius: var(--radius);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  pointer-events: auto;
+}
+
+.photo-tag {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: var(--yellow);
+}
+
+.photo-keys {
+  font-size: 11px;
+  color: var(--text-soft);
+}
+
+.photo-keys kbd {
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.pause-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(5, 7, 11, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pause-card {
+  width: 344px;
+  background: var(--panel-solid);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--orange);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+}
+
+.pause-header {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.pause-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.pause-stats div {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  padding: 8px;
+  text-align: center;
+}
+
+.pause-stats span {
+  display: block;
+  font-size: 9.5px;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+}
+
+.pause-stats strong {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.pause-msg {
+  min-height: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.pause-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.pause-btn {
+  width: 100%;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.pause-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--border-strong);
+}
+
+.pause-btn.primary {
+  background: var(--orange);
+  border-color: var(--yellow);
+  color: #07080b;
+}
+
+.pause-btn.repair {
+  background: rgba(0, 204, 68, 0.20);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+.pause-btn.repair:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.pause-btn.danger {
+  background: rgba(230, 0, 0, 0.24);
+  border-color: var(--red);
+}
+
+.trial-res-title {
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: var(--text-soft);
+  margin-bottom: 4px;
+}
+
+.trial-res-medal {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+/* =========================================================
+   WBUDOWANY WIDGET RADIA (LEWY DÓŁ)
+   ========================================================= */
+.radio-widget {
+  position: fixed;
+  left: 22px;
+  bottom: 112px;
+  z-index: 22;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius);
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.radio-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 18px;
+}
+
+.radio-eq span {
+  width: 3px;
+  height: 4px;
+  background: var(--muted);
+  display: block;
+}
+
+.radio-widget.radio-playing .radio-eq span {
+  background: var(--cyan);
+  animation: radioBounce 0.55s ease-in-out infinite alternate;
+}
+
+.radio-widget.radio-playing .radio-eq span:nth-child(2) { animation-delay: 0.12s; }
+.radio-widget.radio-playing .radio-eq span:nth-child(3) { animation-delay: 0.26s; }
+.radio-widget.radio-playing .radio-eq span:nth-child(4) { animation-delay: 0.38s; }
+
+@keyframes radioBounce {
+  0% { height: 4px; }
+  100% { height: 18px; }
+}
+
+.radio-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.radio-info strong {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  letter-spacing: 1px;
+  color: #ffffff;
+}
+
+.radio-info span {
+  font-size: 9.5px;
+  letter-spacing: 0.8px;
+  color: var(--text-soft);
+}
+
+.radio-btn {
+  padding: 4px 8px;
+  background: rgba(0, 229, 255, 0.16);
+  border: 1px solid var(--cyan);
+  border-radius: var(--radius);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.radio-btn:hover {
+  background: var(--cyan);
+  color: #07080b;
+}
+
+@media (max-width: 1180px) {
+  .ac-car-badge {
+    width: 296px;
+    padding: 12px 14px;
+  }
+  .ac-workshop-panel {
+    width: 318px;
+  }
+  .ac-maps-panel {
+    width: 348px;
+  }
+}
